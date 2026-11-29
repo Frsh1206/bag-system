@@ -16,9 +16,11 @@ def enter_count(message):
   while True: # 不使用 while True 的話，except 後會直接結束輸入。
     try:
       count = int(input(message))
-      return count
+      if count > 0:
+        return count
+      print("請輸入大於 0 的整數。")
     except ValueError:
-      print(f"請輸入數字。")
+      print("請輸入整數。")
 
 # def 新增道具。
 def add_item(player, item_name, count):
