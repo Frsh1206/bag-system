@@ -68,12 +68,15 @@ while True:
     if item_num == "1":
       count = enter_count("請輸入數量：")
       add_item(player, "生命藥水", count)
+      save_data(player)
     elif item_num == "2":
       count = enter_count("請輸入數量：")
       add_item(player, "魔力藥水", count)
+      save_data(player)
     elif item_num == "3":
       count = enter_count("請輸入數量：")
       add_item(player, "金鑰匙", count)
+      save_data(player)
     elif item_num == "4":
       pass
 
@@ -82,9 +85,11 @@ while True:
     if useitem_num == "1":
       count = enter_count("請輸入數量：")
       use_item(player, "生命藥水",count)
+      save_data(player)
     elif useitem_num == "2":
       count = enter_count("請輸入數量：")
       use_item(player, "魔力藥水",count)
+      save_data(player)
 
   elif num == "3":
     see_item(player)
