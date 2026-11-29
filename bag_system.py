@@ -41,6 +41,11 @@ def see_item(player):
   else:
     print(f"背包是空的。")
 
+# def 存檔。
+def save_data(player):
+  with open("save.json", "w", encoding="utf-8") as player_data:
+    json.dump(player, player_data, ensure_ascii=False)
+
 # while True: 永遠成立條件，遇上 break 才會停止執行。
 while True:
   # input 拿回的是字串，要用 int 轉為整數，若使用 input 則以下須改為 num == "1" 而非 num == 1。
@@ -74,6 +79,5 @@ while True:
     see_item(player)
   elif num == "4":
     # 存檔。
-    with open("save.json", "w", encoding="utf-8") as player_data:
-      json.dump(player, player_data, ensure_ascii=False)
+    save_data(player)
     break
