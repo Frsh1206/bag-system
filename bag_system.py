@@ -11,6 +11,15 @@ else:
   player["name"] = input("請輸入暱稱：")
   print(f"歡迎{player['name']}。")
 
+# def 輸入數量，try except 輸入非整數時不報錯。
+def enter_count(message):
+  while True: # 不使用 while True 的話，except 後會直接結束輸入。
+    try:
+      count = int(input(message))
+      return count
+    except ValueError:
+      print(f"請輸入數字。")
+
 # def 新增道具。
 def add_item(player, item_name, count):
   if item_name in player["bag"]:
@@ -55,13 +64,13 @@ while True:
   if num == "1":
     item_num = input("請輸入新增的道具：\n1 【生命藥水】\n2 【魔力藥水】\n3 【金鑰匙】\n4 返回\n")
     if item_num == "1":
-      count = int(input("請輸入數量：")) # 整數記得用 int()。
+      count = enter_count("請輸入數量：")
       add_item(player, "生命藥水", count)
     elif item_num == "2":
-      count = int(input("請輸入數量：")) # 整數記得用 int()。
+      count = enter_count("請輸入數量：")
       add_item(player, "魔力藥水", count)
     elif item_num == "3":
-      count = int(input("請輸入數量：")) # 整數記得用 int()。
+      count = enter_count("請輸入數量：")
       add_item(player, "金鑰匙", count)
     elif item_num == "4":
       pass
@@ -69,10 +78,10 @@ while True:
   elif num == "2":
     useitem_num = input("請輸入使用的道具：\n1 【生命藥水】\n2 【魔力藥水】\n4 返回\n")
     if useitem_num == "1":
-      count = int(input("請輸入使用數量：")) # 整數記得加 int()。
+      count = enter_count("請輸入數量：")
       use_item(player, "生命藥水",count)
     elif useitem_num == "2":
-      count = int(input("請輸入使用數量：")) # 整數記得加 int()。
+      count = enter_count("請輸入數量：")
       use_item(player, "魔力藥水",count)
 
   elif num == "3":
